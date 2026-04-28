@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小兔鲜儿 | 新鲜生活 品质优选</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #f8f9fc;
+            color: #1f2d3d;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* 顶部栏 */
+        .top-bar {
+            background: #fff;
+            border-bottom: 1px solid #eef2f6;
+            padding: 12px 0;
+            font-size: 13px;
+        }
+        .top-inner {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .student-id {
+            background: #f0f4f9;
+            padding: 4px 12px;
+            border-radius: 30px;
+        }
+        /* 主头部 */
+        .main-header {
+            background: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+        .header-grid {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo h1 {
+            font-size: 28px;
+            background: linear-gradient(135deg, #3922e6, #f39c12);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .search-form {
+            flex: 1;
+            max-width: 450px;
+            display: flex;
+        }
+        .search-form input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px 0 0 40px;
+            outline: none;
+        }
+        .search-form button {
+            background: #f39c12;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 40px 40px 0;
+            color: white;
+            cursor: pointer;
+        }
+        .header-icons {
+            display: flex;
+            gap: 25px;
+        }
+        .icon-item {
+            cursor: pointer;
+            font-size: 22px;
+            position: relative;
+        }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: #e74c3c;
+            color: white;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* 导航 */
+        .nav-menu {
+            background: white;
+            border-top: 1px solid #edf2f7;
+            border-bottom: 1px solid #edf2f7;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 32px;
+            padding: 12px 0;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #2d3e50;
+            font-weight: 500;
+        }
+        .nav-links a:hover { color: #f39c12; }
+        .more-link {
+            color: #f39c12;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .more-link:hover {
+            text-decoration: underline;
+        }
+        /* Banner */
+        .banner-area {
+            margin: 24px 0;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+        .banner-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        /* 特色服务 */
+        .features {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            background: white;
+            padding: 28px 20px;
+            border-radius: 28px;
+            margin: 30px 0;
+            gap: 20px;
+        }
+        .feature-item {
+            flex: 1;
+            text-align: center;
+        }
+        .feature-item i {
+            font-size: 28px;
+            color: #f39c12;
+            display: block;
+            margin-bottom: 8px;
+        }
+        /* 商品网格 */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin: 40px 0 20px;
+        }
+        .section-title h2 {
+            font-size: 28px;
+            border-left: 6px solid #f39c12;
+            padding-left: 16px;
+        }
+        .goods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 28px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.25s;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+            border: 1px solid #f0f2f5;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 30px rgba(0,0,0,0.08);
+        }
+        .product-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #f7f9fc;
+        }
+        .product-info {
+            padding: 16px;
+        }
+        .product-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        .product-desc {
+            font-size: 13px;
+            color: #7e8c9e;
+            margin-bottom: 12px;
+        }
+        .price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #e67e22;
+        }
+        .btn-cart {
+            background: #fff3e8;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            color: #e67e22;
+            cursor: pointer;
+            margin-top: 12px;
+            width: 100%;
+        }
+        .btn-cart:hover {
+            background: #f39c12;
+            color: white;
+        }
+        /* 双栏模块 */
+        .double-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin: 40px 0;
+        }
+        .category-block {
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+        }
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #fce6cf;
+            padding-bottom: 10px;
+        }
+        .mini-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .mini-card {
+            background: #fefaf5;
+            border-radius: 18px;
+            padding: 12px;
+            text-align: center;
+        }
+        .mini-card img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+        footer {
+            background: #1e2a36;
+            color: #cddbe9;
+            margin-top: 60px;
+            padding: 48px 0 28px;
+            border-radius: 32px 32px 0 0;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 28px;
+            border-top: 1px solid #2c3e50;
+        }
+        @media (max-width: 820px) {
+            .double-section { grid-template-columns: 1fr; }
+            .features { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container top-inner">
+        <div class="welcome"><i class="fas fa-map-marker-alt"></i> 品质生鲜 · 全国配送</div>
+        <div class="student-id"><i class="fas fa-user-graduate"></i> 学号: 24215220218 | 王利博 </div>
+    </div>
+</div>
+
+<div class="main-header">
+    <div class="container header-grid">
+        <div class="logo"><h1>🐇 小兔鲜儿 <span style="font-size:14px;">· 新鲜生活</span></h1></div>
+        <form class="search-form" id="searchForm">
+            <input type="text" placeholder="搜一搜新鲜好物...">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+        <div class="header-icons">
+            <div class="icon-item" id="userIcon"><i class="far fa-user"></i><span style="font-size:12px;display:block;">我的</span></div>
+            <div class="icon-item" id="cartIcon"><i class="fas fa-shopping-cart"></i><span class="cart-badge">0</span><span style="font-size:12px;display:block;">购物车</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="nav-menu">
+    <div class="container">
+        <ul class="nav-links">
+            <li><a href="#">首页</a></li><li><a href="#">生鲜</a></li><li><a href="#">美食</a></li>
+            <li><a href="#">餐厨</a></li><li><a href="#">电器</a></li><li><a href="#">家居</a></li>
+            <li><a href="#">洗护</a></li><li><a href="#">孕婴</a></li><li><a href="#">服装</a></li>
+        </ul>
+    </div>
+</div>
+
+<main class="container">
+    <!-- Banner -->
+    <div class="banner-area">
+        <img class="banner-img" src="images/banner1.png" alt="春季大促">
+    </div>
+
+    <div class="features">
+        <div class="feature-item"><i class="fas fa-truck-fast"></i> 物流快捷</div>
+        <div class="feature-item"><i class="fas fa-hand-holding-heart"></i> 售后无忧</div>
+        <div class="feature-item"><i class="fas fa-leaf"></i> 品质新鲜</div>
+        <div class="feature-item"><i class="fas fa-tags"></i> 价格亲民</div>
+    </div>
+
+    <!-- 服饰商品区 -->
+    <div class="section-title"><h2>👗 人气服饰 · 春季上新</h2><a href="#" class="more-link">查看全部 <i class="fas fa-arrow-right"></i></a></div>
+    <div class="goods-grid" id="clothesGrid"></div>
+
+    <!-- 居家生活 + 餐厨美味 双栏模块 -->
+    <div class="double-section">
+        <div class="category-block">
+            <div class="category-header"><h3><i class="fas fa-home"></i> 居家生活馆</h3><a href="#" class="more-link">满减专区</a></div>
+            <div class="mini-grid" id="homeGrid"></div>
+        </div>
+        <div class="category-block">
+            <div class="category-header"><h3><i class="fas fa-utensils"></i> 餐厨美味 · 烘焙必备</h3><a href="#" class="more-link">更多厨具</a></div>
+            <div class="mini-grid" id="kitchenGrid"></div>
+        </div>
+    </div>
+
+    <!-- 大牌直降 -->
+    <div class="section-title"><h2>✨ 大牌直降 · 限时抢购</h2><a href="#" class="more-link">更多爆款</a></div>
+    <div class="goods-grid" id="brandGoodsGrid"></div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>购物指南</h4><p>购物流程</p><p>配送方式</p><p>售后政策</p></div>
+            <div class="footer-col"><h4>关于我们</h4><p>平台规则</p><p>联系我们</p><p>商务合作</p></div>
+            <div class="footer-col"><h4>服务热线</h4><p>400-000-8888</p><div style="display:flex;gap:10px;"><div style="width:60px;height:60px;background:#2c3e50;border-radius:12px;display:flex;align-items:center;justify-content:center;"><i class="fab fa-weixin"></i></div><div style="width:60px;height:60px;background:#2c3e50;border-radius:12px;display:flex;align-items:center;justify-content:center;"><i class="fab fa-apple"></i></div></div></div>
+            <div class="footer-col"><h4>关注小兔鲜儿</h4><p>微信公众号 | APP下载</p></div>
+        </div>
+        <div class="copyright">
+            <p>© 2025 小兔鲜儿 ｜ 学号：24215220218 姓名：王利博 实验作品</p>
+            <p>关于我们 | 帮助中心 | 售后服务 | 配送与验收</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // 商品数据
+    const clothesList = [];
+    for (let i = 1; i <= 8; i++) {
+        clothesList.push({
+            img: `images/clothes${i}.png`,
+            title: `春季新款 时尚单品 ${i}`,
+            desc: `轻奢质感 舒适百搭`,
+            price: (Math.random() * 300 + 99).toFixed(0)
+        });
+    }
+
+    const brandGoods = [
+        { img: "images/goods1.png", title: "PEACEBIRD 彩色口罩", desc: "春季新款 潮流印花", price: 29 },
+        { img: "images/goods2.png", title: "ONLY 精致木盒", desc: "古香古色 更有韵味", price: 199 },
+        { img: "images/goods3.png", title: "精包装笔记本", desc: "法式复古 优雅通勤", price: 59 },
+        { img: "images/goods4.png", title: "科技布布艺沙发", desc: "舒适宜人", price: 2890 }
+    ];
+
+    const homeItems = [
+        { img: "images/home1.png", name: "软包床", price: 3579 },
+        { img: "images/home2.png", name: "DIY布偶", price: 566 },
+        { img: "images/home3.png", name: "优品绿植", price: 58 },
+        { img: "images/home4.png", name: "水晶发带", price: 29 }
+    ];
+
+    const kitchenItems = [
+        { img: "images/kitchen1.png", name: "磨砂茶壶", price: 159 },
+        { img: "images/kitchen2.png", name: "多汁香橙", price: 32.99 },
+        { img: "images/kitchen3.png", name: "法式搅拌机", price: 19.9 },
+        { img: "images/kitchen4.png", name: "简约烧水壶", price: 29.9 }
+    ];
+
+    // 渲染商品网格
+    function renderGoods(containerId, goodsArray) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = '';
+        goodsArray.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <img class="product-img" src="${item.img}" alt="${item.title}" onerror="this.src='https://picsum.photos/300/220'">
+                <div class="product-info">
+                    <div class="product-title">${item.title}</div>
+                    <div class="product-desc">${item.desc || ''}</div>
+                    <div class="price">¥${typeof item.price === 'number' ? item.price.toFixed(2) : item.price}</div>
+                    <button class="btn-cart add-cart-btn"><i class="fas fa-cart-plus"></i> 加入购物车</button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+        attachCartEvents();
+    }
+
+    function renderMiniGrid(containerId, items) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = '';
+        items.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'mini-card';
+            div.innerHTML = `
+                <img src="${item.img}" alt="${item.name}" onerror="this.src='https://picsum.photos/150/130'">
+                <p>${item.name}</p>
+                <span class="price">¥${item.price}</span>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function attachCartEvents() {
+        document.querySelectorAll('.add-cart-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const title = this.closest('.product-card')?.querySelector('.product-title')?.innerText || '商品';
+                alert(`✨ 已将 "${title}" 加入购物车（演示）`);
+                const badge = document.querySelector('.cart-badge');
+                if(badge) badge.innerText = (parseInt(badge.innerText) || 0) + 1;
+            });
+        });
+    }
+
+    // 渲染所有区域
+    renderGoods('clothesGrid', clothesList);
+    renderGoods('brandGoodsGrid', brandGoods);
+    renderMiniGrid('homeGrid', homeItems);
+    renderMiniGrid('kitchenGrid', kitchenItems);
+
+    // 交互事件
+    document.getElementById('searchForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('🔍 演示搜索，商品持续上新中');
+    });
+    document.getElementById('cartIcon')?.addEventListener('click', () => alert('🛒 购物车演示，学号24215220218 王利博'));
+    document.getElementById('userIcon')?.addEventListener('click', () => alert('👤 王利博同学，欢迎回来'));
+    document.querySelectorAll('.more-link, .nav-links a, .footer-col p, .footer-col a').forEach(el => {
+        el.addEventListener('click', (e) => { e.preventDefault(); alert('更多精彩敬请期待～'); });
+    });
+</script>
+</body>
+</html>
